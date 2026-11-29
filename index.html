@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Threadly – Fashion Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Playfair+Display:ital,wght@0,600;0,700;1,700&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem("theme"))||"light"}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 1. LOGIN / SIGN UP -->
+<section id="auth" class="page">
+  <div class="auth-bg" aria-hidden="true">
+    <img src="images/hero-men.jpg" alt=""><img src="images/hero-women.jpg" alt=""><img src="images/hero-kids.jpg" alt="">
+  </div>
+  <div class="glass">
+    <div class="logo">threadly</div>
+    <h2 id="aTitle">Login</h2>
+    <p id="aSub">Welcome back, please login to your account</p>
+    <div class="tabs">
+      <button class="tab on" id="tIn" type="button">Sign in</button>
+      <button class="tab" id="tUp" type="button">Sign up</button>
+    </div>
+    <form id="authForm" novalidate>
+      <div id="nameRow" class="field hide"><input id="nm" placeholder="Full name" aria-label="Full name" autocomplete="name">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/></svg></div>
+      <div class="field"><input id="em" type="email" placeholder="Email" aria-label="Email" autocomplete="email">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></div>
+      <div class="field"><input id="pw" type="password" placeholder="Password" aria-label="Password" autocomplete="current-password">
+        <button type="button" class="eye" id="eye" aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+      <label class="rm"><input type="checkbox" id="rm" checked> Remember me</label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn grad" id="go" type="submit">Login</button>
+    </form>
+  </div>
+</section>
+
+<!-- 2. WELCOME -->
+<section id="welcome" class="page hide">
+  <div class="auth-bg" aria-hidden="true">
+    <img src="images/hero-women.jpg" alt=""><img src="images/hero-men.jpg" alt=""><img src="images/hero-kids.jpg" alt="">
+  </div>
+  <div class="glass center">
+    <div class="logo">threadly</div>
+    <h1 id="wTitle">Welcome!</h1>
+    <p>Your account is ready. Explore our Men, Women and Kids collections.</p>
+    <div class="wcats"><span>Men</span><span>Women</span><span>Kids</span></div>
+    <button class="btn grad" id="enter" type="button">Start shopping</button>
+  </div>
+</section>
+
+<!-- 3. STORE -->
+<section id="shop" class="hide">
+  <header class="nav">
+    <button class="pill" id="menuBtn" type="button" aria-label="Open menu">Menu ☰</button>
+    <div class="logo">threadly</div>
+    <div class="nav-r"><span id="hi"></span><button class="pill" id="out" type="button">Sign out</button><button class="pill" id="themeBtn" data-theme-toggle type="button" aria-label="Toggle dark mode">☾</button><button class="pill cart" id="cart" type="button">Cart 0</button></div>
+  </header>
+
+  <div class="wrap">
+    <div class="filterbar">
+      <input id="search" class="pill search" type="search" placeholder="Search products">
+      <div id="chips" class="chips"></div>
+    </div>
+
+    <h1 class="sale">SALE UP TO 70%</h1>
+    <div class="sale-sub"><span>More than 50% off on your first order</span><span class="voucher">USE CODE <b>WELCOME70</b></span></div>
+    <div class="ticker"><div class="track"><span>Drop now ✱ Use code to get discount ✱ Summer Collection ✱ Happy payday sale ✱ Free delivery over Rs 5,000 ✱ </span><span>Drop now ✱ Use code to get discount ✱ Summer Collection ✱ Happy payday sale ✱ Free delivery over Rs 5,000 ✱ </span></div></div>
+
+    <div class="hero" id="heroCards"></div>
+
+    <div class="showcase" id="showcase">
+      <div class="sc-top"><span class="tag">● New Collection</span><div><button class="arrow" id="prev" type="button" aria-label="Previous">←</button> <button class="arrow dark" id="next" type="button" aria-label="Next">→</button></div></div>
+      <div class="sc-main">
+        <h2 id="scTitle"></h2>
+        <div class="sc-art" id="scArt"></div>
+        <div class="sc-side"><p class="muted" id="scText"></p><div class="price" id="scPrice"></div><button class="btn dark" id="scBuy" type="button">Add to cart +</button></div>
+      </div>
+      <div class="sc-sizes"><b>Available Size</b><div id="scSizes"></div></div>
+      <div class="sc-items" id="scItems"></div>
+    </div>
+
+    <h2 class="sec" id="gridTitle">All products</h2>
+    <div class="grid" id="grid"></div>
+
+    <h1 class="big">BEST SELLER</h1>
+    <div class="detail" id="detail">
+      <div class="ph big-ph" id="dArt"></div>
+      <div class="d-info">
+        <div class="d-head"><span class="muted">Shirt · L88</span><span class="off">25% OFF</span></div>
+        <h2>Crimson Ridge Overshirt</h2>
+        <p class="muted">A modern utility overshirt in a deep maroon tone. Structured, minimal, and built for everyday layering.</p>
+        <b>Available Size</b><div class="sizes" id="dSizes"></div>
+        <b>Available Color</b><div class="colors" id="dColors"></div>
+        <div class="d-foot"><div class="price">Rs 6,500</div><button class="btn dark" id="dBuy" type="button">Buy now +</button></div>
+      </div>
+    </div>
+
+    <h1 class="big">YOU MIGHT ALSO LIKE</h1>
+    <div class="grid three" id="like"></div>
+  </div>
+  <footer>Threadly · Karachi · Free delivery on orders over Rs 5,000</footer>
+</section>
+
+<div id="ov" class="ov hide" data-close></div>
+<aside id="drawer" class="drawer" aria-label="Cart">
+  <div class="dh"><h2>Your cart</h2><button class="x" data-close type="button" aria-label="Close">✕</button></div>
+  <div id="dItems" class="ditems"></div>
+  <div class="df">
+    <div class="tot"><span>Subtotal</span><b id="sub"></b></div>
+    <div class="tot muted"><span>Delivery</span><span id="ship"></span></div>
+    <div class="tot big2"><span>Total</span><b id="total"></b></div>
+    <button class="btn dark" id="goCheckout" type="button">Checkout</button>
+  </div>
+</aside>
+<aside id="menu" class="drawer left" aria-label="Menu">
+  <div class="dh"><div class="logo">threadly</div><button class="x" data-close type="button" aria-label="Close">✕</button></div>
+  <nav class="mlinks">
+    <button data-f="all" data-nav type="button">All products</button>
+    <button data-f="men" data-nav type="button">Men</button>
+    <button data-f="women" data-nav type="button">Women</button>
+    <button data-f="kids" data-nav type="button">Kids</button>
+    <button data-f="wish" data-nav type="button">♥ Saved items</button>
+    <button data-goto=".big" type="button">Best sellers</button>
+    <button data-open="cart" type="button">My cart</button>
+  </nav>
+  <div class="mfoot"><button class="btn" id="menuTheme" data-theme-toggle type="button">☾ Dark mode</button><button class="btn dark" data-signout type="button">Sign out</button></div>
+</aside>
+<div id="pm" class="modal hide" role="dialog" aria-modal="true" aria-label="Product details"><button class="x" data-close type="button" aria-label="Close">✕</button><div class="pm-body" id="pmBody"></div></div>
+<div id="co" class="modal hide" role="dialog" aria-modal="true" aria-label="Checkout"><button class="x" data-close type="button" aria-label="Close">✕</button><div id="coBody"></div></div>
+<div id="toast" class="hide" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
